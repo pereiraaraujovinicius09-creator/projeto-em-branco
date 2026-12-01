@@ -9,50 +9,152 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as GameRouteImport } from './routes/_game'
+import { Route as NovaCarreiraRouteImport } from './routes/nova-carreira'
+import { Route as GameIndexRouteImport } from './routes/_game.index'
+import { Route as GameCalendarioRouteImport } from './routes/_game.calendario'
+import { Route as GameElencoRouteImport } from './routes/_game.elenco'
+import { Route as GameFinancasRouteImport } from './routes/_game.financas'
 
-const IndexRoute = IndexRouteImport.update({
+const GameRoute = GameRouteImport.update({
+  id: '/_game',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NovaCarreiraRoute = NovaCarreiraRouteImport.update({
+  id: '/nova-carreira',
+  path: '/nova-carreira',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GameIndexRoute = GameIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => GameRoute,
+} as any)
+const GameCalendarioRoute = GameCalendarioRouteImport.update({
+  id: '/calendario',
+  path: '/calendario',
+  getParentRoute: () => GameRoute,
+} as any)
+const GameElencoRoute = GameElencoRouteImport.update({
+  id: '/elenco',
+  path: '/elenco',
+  getParentRoute: () => GameRoute,
+} as any)
+const GameFinancasRoute = GameFinancasRouteImport.update({
+  id: '/financas',
+  path: '/financas',
+  getParentRoute: () => GameRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof GameIndexRoute
+  '/nova-carreira': typeof NovaCarreiraRoute
+  '/calendario': typeof GameCalendarioRoute
+  '/elenco': typeof GameElencoRoute
+  '/financas': typeof GameFinancasRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/nova-carreira': typeof NovaCarreiraRoute
+  '/calendario': typeof GameCalendarioRoute
+  '/elenco': typeof GameElencoRoute
+  '/financas': typeof GameFinancasRoute
+  '/': typeof GameIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_game': typeof GameRouteWithChildren
+  '/nova-carreira': typeof NovaCarreiraRoute
+  '/_game/calendario': typeof GameCalendarioRoute
+  '/_game/elenco': typeof GameElencoRoute
+  '/_game/financas': typeof GameFinancasRoute
+  '/_game/': typeof GameIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/nova-carreira' | '/calendario' | '/elenco' | '/financas'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/nova-carreira' | '/calendario' | '/elenco' | '/financas' | '/'
+  id:
+    | '__root__'
+    | '/_game'
+    | '/nova-carreira'
+    | '/_game/calendario'
+    | '/_game/elenco'
+    | '/_game/financas'
+    | '/_game/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  GameRoute: typeof GameRouteWithChildren
+  NovaCarreiraRoute: typeof NovaCarreiraRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_game': {
+      id: '/_game'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof GameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nova-carreira': {
+      id: '/nova-carreira'
+      path: '/nova-carreira'
+      fullPath: '/nova-carreira'
+      preLoaderRoute: typeof NovaCarreiraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_game/': {
+      id: '/_game/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof GameIndexRouteImport
+      parentRoute: typeof GameRoute
+    }
+    '/_game/calendario': {
+      id: '/_game/calendario'
+      path: '/calendario'
+      fullPath: '/calendario'
+      preLoaderRoute: typeof GameCalendarioRouteImport
+      parentRoute: typeof GameRoute
+    }
+    '/_game/elenco': {
+      id: '/_game/elenco'
+      path: '/elenco'
+      fullPath: '/elenco'
+      preLoaderRoute: typeof GameElencoRouteImport
+      parentRoute: typeof GameRoute
+    }
+    '/_game/financas': {
+      id: '/_game/financas'
+      path: '/financas'
+      fullPath: '/financas'
+      preLoaderRoute: typeof GameFinancasRouteImport
+      parentRoute: typeof GameRoute
     }
   }
 }
 
+interface GameRouteChildren {
+  GameCalendarioRoute: typeof GameCalendarioRoute
+  GameElencoRoute: typeof GameElencoRoute
+  GameFinancasRoute: typeof GameFinancasRoute
+  GameIndexRoute: typeof GameIndexRoute
+}
+
+const GameRouteChildren: GameRouteChildren = {
+  GameCalendarioRoute: GameCalendarioRoute,
+  GameElencoRoute: GameElencoRoute,
+  GameFinancasRoute: GameFinancasRoute,
+  GameIndexRoute: GameIndexRoute,
+}
+
+const GameRouteWithChildren = GameRoute._addFileChildren(GameRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  GameRoute: GameRouteWithChildren,
+  NovaCarreiraRoute: NovaCarreiraRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
