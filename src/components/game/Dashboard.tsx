@@ -134,11 +134,11 @@ export function Dashboard() {
   return (
     <>
       <PageHeader eyebrow="Centro de comando" title={`Bem-vindo, ${career.manager.name.split(" ")[0]}`} description={`${club.name} · Temporada ${career.season} · Sua carreira em um mundo inteiramente simulado.`} action={<div className="inline-flex items-center gap-2 self-start rounded-xl border border-border bg-card px-3 py-2 text-[11px] text-muted-foreground sm:self-auto"><Clock3 className="size-4 text-primary" /><span className="capitalize">{formatLongDate(career.currentDate)}</span></div>} />
-      <div className="grid gap-5 xl:grid-cols-3"><div className="xl:col-span-2"><NextMatch /></div><CareerPanel /></div>
-      <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5"><MetricCard icon={Trophy} label="Posição" value={`${position}º lugar`} detail={`${standings.find((row) => row.clubId === club.id)?.points ?? 0} pontos na liga`} /><MetricCard icon={CircleDollarSign} label="Caixa" value={formatGameMoney(career.world.finance.balance)} detail="Saldo em moeda fictícia" /><MetricCard icon={Users} label="Força do elenco" value={`${averageRating}`} detail={`${career.world.players.length} atletas simulados`} /><MetricCard icon={ArrowUpRight} label="Torcida" value={`${career.world.supporters.satisfaction}%`} detail={`${formatCompactNumber(career.world.supporters.membership)} sócios fictícios`} /></div>
-      <div className="mt-5 grid items-start gap-5 xl:grid-cols-5"><div className="xl:col-span-3"><StandingsCard /></div><div className="xl:col-span-2"><FixturesCard /></div></div>
-      <div className="mt-5 grid items-start gap-5 xl:grid-cols-2"><SquadCard /><FinanceCard /></div>
-      <div className="mt-5"><NewsCard /></div>
+      <div className="reveal-up grid gap-5 xl:grid-cols-3"><div className="xl:col-span-2"><NextMatch /></div><CareerPanel /></div>
+      <div className="reveal-up mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5" style={{ animationDelay: "80ms" }}><MetricCard icon={Trophy} label="Posição" value={`${position}º lugar`} detail={`${standings.find((row) => row.clubId === club.id)?.points ?? 0} pontos na liga`} /><MetricCard icon={CircleDollarSign} label="Caixa" value={formatGameMoney(career.world.finance.balance)} detail="Saldo em moeda fictícia" /><MetricCard icon={Users} label="Força do elenco" value={`${averageRating}`} detail={`${career.world.players.length} atletas simulados`} /><MetricCard icon={ArrowUpRight} label="Torcida" value={`${career.world.supporters.satisfaction}%`} detail={`${formatCompactNumber(career.world.supporters.membership)} sócios fictícios`} /></div>
+      <div className="reveal-up mt-5 grid items-start gap-5 xl:grid-cols-5" style={{ animationDelay: "140ms" }}><div className="xl:col-span-3"><StandingsCard /></div><div className="xl:col-span-2"><FixturesCard /></div></div>
+      <div className="reveal-up mt-5 grid items-start gap-5 xl:grid-cols-2" style={{ animationDelay: "200ms" }}><SquadCard /><FinanceCard /></div>
+      <div className="reveal-up mt-5" style={{ animationDelay: "260ms" }}><NewsCard /></div>
     </>
   );
 }
