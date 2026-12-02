@@ -3,8 +3,13 @@ import type { Club } from "@/modules/clubs";
 
 export const SIMULATED_COUNTRIES: Country[] = [
   { id: "brasil", name: "Brasil", code: "BR", demonym: "Brasileiro(a)" },
+  { id: "argentina", name: "Argentina", code: "AR", demonym: "Argentino(a)" },
   { id: "inglaterra", name: "Inglaterra", code: "EN", demonym: "Inglês(a)" },
   { id: "espanha", name: "Espanha", code: "ES", demonym: "Espanhol(a)" },
+  { id: "alemanha", name: "Alemanha", code: "DE", demonym: "Alemão(ã)" },
+  { id: "italia", name: "Itália", code: "IT", demonym: "Italiano(a)" },
+  { id: "franca", name: "França", code: "FR", demonym: "Francês(a)" },
+  { id: "portugal", name: "Portugal", code: "PT", demonym: "Português(a)" },
 ];
 
 export const SIMULATED_CLUBS: Club[] = [
@@ -30,6 +35,11 @@ export const SIMULATED_CLUBS: Club[] = [
 
 export const LEAGUE_NAMES: Record<string, string> = {
   brasil: "Liga Nacional do Brasil",
+  argentina: "Liga Argentina Simulada",
   inglaterra: "Liga Inglesa de Clubes",
   espanha: "Liga Espanhola de Clubes",
+  alemanha: "Bundesliga Simulada",
+  italia: "Liga Italiana Simulada",
+  franca: "Ligue 1 Simulada",
+  portugal: "Liga Portuguesa Simulada",
 };

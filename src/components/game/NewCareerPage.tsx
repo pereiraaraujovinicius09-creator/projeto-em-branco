@@ -57,7 +57,14 @@ export function NewCareerPage() {
     const validation = validateCareerInput(form, SIMULATED_COUNTRIES, SIMULATED_CLUBS);
     if (Object.keys(validation).length > 0) { setErrors(validation); return; }
     try {
-      await startCareer(form);
+      await startCareer({
+        ...form,
+        age: Number(profile.age) || 35,
+        avatar: profile.avatar,
+        experience: profile.experience,
+        qualification: profile.qualification,
+        managementStyle: profile.style,
+      });
       toast.success("Carreira criada e salva neste dispositivo.");
       await navigate({ to: "/" });
     } catch {

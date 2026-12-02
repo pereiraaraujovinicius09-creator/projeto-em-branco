@@ -11,12 +11,25 @@ export interface CareerInput {
   philosophy: Philosophy;
   countryId: string;
   clubId: string;
+  age?: number;
+  avatar?: string;
+  experience?: string;
+  qualification?: string;
+  managementStyle?: string;
 }
 
 export interface ManagerProfile {
   name: string;
   nationality: string;
   philosophy: Philosophy;
+  age: number;
+  avatar: string;
+  experience: string;
+  qualification: string;
+  managementStyle: string;
+  reputation: number;
+  contractYears: number;
+  careerHistory: string[];
 }
 
 export interface Career extends SimulatedDataset {
@@ -82,6 +95,14 @@ export function createCareer(
       name: input.managerName.trim(),
       nationality: input.nationality,
       philosophy: input.philosophy,
+      age: input.age ?? 35,
+      avatar: input.avatar ?? "🧑‍💼",
+      experience: input.experience ?? "Ex-jogador",
+      qualification: input.qualification ?? "Licença nacional",
+      managementStyle: input.managementStyle ?? "Líder de vestiário",
+      reputation: 50,
+      contractYears: 2,
+      careerHistory: [],
     },
     clubId: input.clubId,
     world,
