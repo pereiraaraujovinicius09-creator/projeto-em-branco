@@ -11,11 +11,11 @@ export interface CareerInput {
   philosophy: Philosophy;
   countryId: string;
   clubId: string;
-  age?: number;
-  avatar?: string;
-  experience?: string;
-  qualification?: string;
-  managementStyle?: string;
+  age?: number | undefined;
+  avatar?: string | undefined;
+  experience?: string | undefined;
+  qualification?: string | undefined;
+  managementStyle?: string | undefined;
 }
 
 export interface ManagerProfile {
