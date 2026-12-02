@@ -15,7 +15,7 @@ export function advanceRound(career: Career): Career {
   const gapDays = Math.max(0, (Date.parse(`${next.date}T00:00:00Z`) - Date.parse(`${career.currentDate}T00:00:00Z`)) / 86_400_000);
   const preparedPlayers = career.world.players.map((p) => ({ ...p, condition: Math.min(100, (p.condition ?? 100) + gapDays * 4) }));
   const reports = [...(career.matchReports ?? [])];
-  const newReports = [];
+  const newReports: Array<ReturnType<typeof simulateMatch>> = [];
   const aiTactics = (clubId: string, opponentId: string): TacticalSetup => {
     const own = career.world.clubs.find((c) => c.id === clubId);
     const opponent = career.world.clubs.find((c) => c.id === opponentId);
