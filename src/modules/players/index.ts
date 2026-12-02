@@ -13,4 +13,7 @@ export interface Player {
   rating: number;
   form: number;
   status: "disponivel" | "lesionado";
+  condition?: number;
+  morale?: number;
+  technical?: { finishing: number; passing: number; defending: number };
 }

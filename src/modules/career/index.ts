@@ -3,6 +3,7 @@ import type { Country } from "@/modules/countries";
 import type { Club } from "@/modules/clubs";
 import { PHILOSOPHIES, type Philosophy } from "@/modules/tactics";
 import type { WorldState } from "@/modules/world";
+import type { MatchReport } from "@/modules/match-engine/types";
 
 export interface CareerInput {
   managerName: string;
@@ -28,6 +29,7 @@ export interface Career extends SimulatedDataset {
   manager: ManagerProfile;
   clubId: EntityId;
   world: WorldState;
+  matchReports?: MatchReport[];
 }
 
 export type CareerField = keyof CareerInput;

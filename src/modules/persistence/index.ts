@@ -1,7 +1,10 @@
 import type { Career } from "@/modules/career";
+import { isCareer } from "./validation";
 
 export const CAREER_SAVE_VERSION = 1;
 export const CAREER_STORAGE_KEY = "clube-campeao:career:v1";
+export const CAREER_SLOTS_KEY = "clube-campeao:slots:v1";
+export const CAREER_BACKUP_KEY = "clube-campeao:backup:v1";
 
 export interface CareerEnvelope {
   version: typeof CAREER_SAVE_VERSION;
@@ -10,7 +13,8 @@ export interface CareerEnvelope {
 }
 
 export interface CareerRepository {
-  load(): Promise<Career | null>;
+  load(id?: string): Promise<Career | null>;
+  list(): Promise<Career[]>;
   save(career: Career): Promise<void>;
   clear(): Promise<void>;
 }
@@ -28,20 +32,15 @@ export class CareerStorageError extends Error {
   }
 }
 
-function isCareer(value: unknown): value is Career {
-  if (!value || typeof value !== "object") return false;
-  const career = value as Partial<Career>;
-  return (
-    career.version === 1 &&
-    typeof career.id === "string" &&
-    typeof career.currentDate === "string" &&
-    typeof career.clubId === "string" &&
-    career.origin === "simulado" &&
-    typeof career.manager?.name === "string" &&
-    Array.isArray(career.world?.clubs) &&
-    Array.isArray(career.world?.players) &&
-    Array.isArray(career.world?.fixtures)
-  );
+function parseEnvelope(raw: string): CareerEnvelope {
+  try {
+    const envelope = JSON.parse(raw) as Partial<CareerEnvelope>;
+    if (envelope.version !== CAREER_SAVE_VERSION || !isCareer(envelope.career) || typeof envelope.savedAt !== "string") throw new CareerStorageError("A carreira local tem um formato incompatível.");
+    return { version: CAREER_SAVE_VERSION, savedAt: envelope.savedAt, career: envelope.career };
+  } catch (error) {
+    if (error instanceof CareerStorageError) throw error;
+    throw new CareerStorageError("Não foi possível ler a carreira local.");
+  }
 }
 
 export class LocalCareerRepository implements CareerRepository {
@@ -61,19 +60,35 @@ export class LocalCareerRepository implements CareerRepository {
     return window.localStorage;
   }
 
-  async load(): Promise<Career | null> {
-    const raw = this.resolveStorage().getItem(CAREER_STORAGE_KEY);
-    if (!raw) return null;
+  private readSlots(): Record<string, string> {
+    const raw = this.resolveStorage().getItem(CAREER_SLOTS_KEY);
+    if (!raw) return {};
     try {
-      const envelope = JSON.parse(raw) as Partial<CareerEnvelope>;
-      if (envelope.version !== CAREER_SAVE_VERSION || !isCareer(envelope.career)) {
-        throw new CareerStorageError("A carreira local tem um formato incompatível.");
+      const value: unknown = JSON.parse(raw);
+      if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
+      const result: Record<string, string> = {};
+      for (const [key, entry] of Object.entries(value)) {
+        if (typeof entry !== "string" || parseEnvelope(entry).career.id !== key) throw new Error();
+        result[key] = entry;
       }
-      return envelope.career;
-    } catch (error) {
-      if (error instanceof CareerStorageError) throw error;
-      throw new CareerStorageError("Não foi possível ler a carreira local.");
+      return result;
+    } catch {
+      throw new CareerStorageError("Os espaços de save não puderam ser lidos; nenhum foi apagado.");
     }
+  }
+
+  async list(): Promise<Career[]> {
+    const saved = Object.values(this.readSlots()).map((raw) => parseEnvelope(raw).career);
+    const current = await this.load();
+    return current ? [current, ...saved.filter((c) => c.id !== current.id)] : saved;
+  }
+
+  async load(id?: string): Promise<Career | null> {
+    const raw = this.resolveStorage().getItem(CAREER_STORAGE_KEY);
+    const current = raw ? parseEnvelope(raw).career : null;
+    if (!id || current?.id === id) return current;
+    const slot = this.readSlots()[id];
+    return slot ? parseEnvelope(slot).career : null;
   }
 
   async save(career: Career): Promise<void> {
@@ -83,8 +98,17 @@ export class LocalCareerRepository implements CareerRepository {
       savedAt: this.now().toISOString(),
       career: structuredClone(career),
     };
+    const storage = this.resolveStorage();
+    const previous = storage.getItem(CAREER_STORAGE_KEY);
+    const slots = this.readSlots();
+    // Never overwrite unreadable saves, including while a demonstration is open.
+    if (previous) slots[parseEnvelope(previous).career.id] = previous;
     try {
-      this.resolveStorage().setItem(CAREER_STORAGE_KEY, JSON.stringify(envelope));
+      if (previous) {
+        storage.setItem(CAREER_SLOTS_KEY, JSON.stringify(slots));
+        storage.setItem(CAREER_BACKUP_KEY, previous);
+      }
+      storage.setItem(CAREER_STORAGE_KEY, JSON.stringify(envelope));
     } catch {
       throw new CareerStorageError("Não foi possível salvar neste dispositivo.");
     }

@@ -1,13 +1,17 @@
 # Roadmap — Clube Campeão WORLD 2.0
 
-## Entrega atual
+## Primeira entrega existente
 
-- [ ] Auditar o repositório antigo em modo somente leitura e documentar o diagnóstico.
-- [ ] Definir módulos, contratos de domínio, convenções e limites da arquitetura.
-- [ ] Criar o design system escuro e a navegação mobile/desktop.
-- [ ] Entregar dashboard, calendário, elenco e finanças com dados SIMULADOS.
-- [ ] Implementar nova carreira validada e persistência local versionada.
-- [ ] Adicionar testes e validar testes, lint, typecheck, build e fluxo no navegador.
+- [x] Arquitetura modular, dashboard, calendário, elenco, finanças e criação de carreira local.
+- [x] Dados explicitamente SIMULADOS e testes iniciais de domínio.
+
+## Etapa atual — motor e rodada jogável
+
+- [ ] Auditar somente o projeto atual e preservar saves existentes.
+- [ ] Implementar motor determinístico, escalações, táticas, eventos e estatísticas coerentes.
+- [ ] Avançar todos os jogos da rodada, classificação, data e notícias; salvar automaticamente.
+- [ ] Entregar central de partidas com pré-jogo e relatórios persistentes.
+- [ ] Validar regras, navegação mobile/desktop, lint e sinais de compilação.
 
 ## Próximas fases
 
@@ -25,4 +29,4 @@
 
 - Autenticação, banco e sincronização em nuvem aguardam configuração real do Lovable Cloud.
 - API-Football aguarda credencial e decisão explícita de integração; nenhuma chamada está ativa.
-- O repositório antigo permanece somente leitura; nenhuma escrita nele faz parte deste projeto.
+- Repositórios antigos não devem ser utilizados. As próximas fases ficam pendentes; esta etapa não representa o jogo completo.
